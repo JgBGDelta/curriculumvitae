@@ -31,6 +31,27 @@
 	hidelinks
 }
 
+% Banking puts the name and title in a 0.8\textwidth box, so the line wraps.
+\makeatletter
+\newif\ifcvheadpatched
+\patchcmd{\makehead}{0.8\textwidth}{\textwidth}{}{%
+  \PackageError{cv}{Could not widen the header box}{}}
+\patchcmd{\makehead}
+  {\firstnamestyle{\@firstname\ }\lastnamestyle{\@lastname}%
+   \ifthenelse{\equal{\@title}{}}{}{\titlestyle{~|~\@title}}}
+  {\mbox{\firstnamestyle{\@firstname\ }\lastnamestyle{\@lastname}%
+   \ifthenelse{\equal{\@title}{}}{}{\titlestyle{~|~\@title}}}}
+  {\cvheadpatchedtrue}{}
+\patchcmd{\makehead}
+  {\firstnamestyle{\@firstname}~\lastnamestyle{\@lastname}%
+   \ifthenelse{\equal{\@title}{}}{}{\titlestyle{~|~\@title}}}
+  {\mbox{\firstnamestyle{\@firstname}~\lastnamestyle{\@lastname}%
+   \ifthenelse{\equal{\@title}{}}{}{\titlestyle{~|~\@title}}}}
+  {\cvheadpatchedtrue}{}
+\ifcvheadpatched\else
+  \PackageError{cv}{Could not keep the name and title on one line}{}\fi
+\makeatother
+
 % Personal data
 \name{Jorge}{Barroso García}
 \title{Software Engineer}
@@ -51,7 +72,7 @@
 \vspace{-5pt}
 
 \section{Experience}
-\cventry{Sep 2025--Present}{\textbf{Altatec Security}}{Software Development Engineer}{Spain}{PulfonLabs, \link[Clipvoo]{https://clipvoo.com} Team}{
+\cventry[1em]{Sep 2025--Present}{\textbf{Altatec Security}}{Software Engineer}{}{PulfonLabs, \link[Clipvoo]{https://clipvoo.com} Team}{
   \begin{itemize}
     \item Lead developer of \highlight{Clipforge}, heavy video processing and analysis backend of \link[Clipvoo]{https://clipvoo.com}, a B2B SaaS for storing, organizing and analyzing CCTV footage with \highlight{AI-enhanced analysis}.
     \item Developed the backend from the ground up, scaling \link[Clipvoo]{https://clipvoo.com} from MVP to a few stable clients, and still growing.
@@ -62,15 +83,15 @@
   \end{itemize}
 }
 
-\cventry{Apr 2024--Apr 2025}{\textbf{University of Alcalá}}{Research Intern}{Alcalá de Henares, Spain}{Automation Department}{
+\cventry[1em]{Apr 2024--Apr 2025}{\textbf{University of Alcalá}}{Research Intern}{}{Automation Department}{
   \begin{itemize}
     \item Conducted a meta-analysis of the state of the art in \highlight{DNS tunneling}, analyzing the literature.
-    \item Helped develop \highlight{BareFlow} in \textit{C++} on Ubuntu. Third author of \link[\textit{BareFlow: A Pure Layer-2 Data-Driven Protocol for Transparent Plug-and-Play Routing}]{https://ieeexplore.ieee.org/document/11038903/}.
+    \item Helped develop \link[\highlight{BareFlow}]{https://ieeexplore.ieee.org/document/11038903/} in \textit{C++} on Ubuntu. Third author of \link[\textit{BareFlow: A Pure Layer-2 Data-Driven Protocol for Transparent Plug-and-Play Routing}]{https://ieeexplore.ieee.org/document/11038903/}.
     \item \textbf{Technologies}: \textit{C++}, \textit{Ubuntu}, \textit{computer networks}.
   \end{itemize}
 }
 
-\cventry{2023--2024}{\textbf{Published Android game}}{Video Game Developer}{}{Google Play}{
+\cventry[1em]{2023--2024}{\textbf{Published Android game}}{Video Game Developer}{}{Google Play}{
   \begin{itemize}
     \item Developed a full \highlight{3D mobile Android game} in \textit{Unity} with integrated Unity Ads and published it on Google Play.
     \item Covered the full production workflow: 3D modeling and texturing, game logic with OOP in \textit{C\#}, package management, shaders, lighting, animation, publishing, and third-party APIs.
@@ -78,14 +99,14 @@
   \end{itemize}
 }
 
-\cventry{2022--2025}{\textbf{Private tutoring}}{Physics and Mathematics Tutor}{}{ESO and Bachillerato}{
+\cventry[1em]{2022--2025}{\textbf{Private tutoring}}{Physics and Mathematics Tutor}{}{ESO and Bachillerato}{
   \begin{itemize}
     \item Taught mathematics and physics to several ESO and Bachillerato students, with excellent reviews on Superprof.
   \end{itemize}
 }
 
 \section{Education}
-\cventry{2021--Present}{\textbf{University of Alcalá}}{Double Degree in Computer Science and Business Management}{Alcalá de Henares, Spain}{}{
+\cventry[1em]{Sep 2021--Jul 2026}{\textbf{University of Alcalá}}{Double Degree in Computer Science and Business Management}{}{}{
   \begin{itemize}
     \item Grade: \highlight{7.85/10} (GPA: \highlight{3.3/4.0})
     \item Honors distinction in 6 courses: Object-Oriented Programming, Financial Management II, Strategic Management, Programming Fundamentals, Statistics I and Human Resources.
@@ -93,7 +114,7 @@
   \end{itemize}
 }
 
-\cventry{2016--2018}{\textbf{ConMasFuturo}}{Professional Videogame Development with Unity 3D}{}{}{}
+\cventry[1em]{2016--2018}{\textbf{ConMasFuturo}}{Professional Videogame Development with Unity 3D}{}{}{}
 
 \section{Languages}
 \cvitem{}{%
