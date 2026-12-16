@@ -9,7 +9,7 @@
 
 # Curriculum Vitae 📜
 <p align="center">
-  <img width="70%" alt="image" src="https://github.com/user-attachments/assets/f5731294-d042-419c-92e4-1f357724fd28" />
+  <img width="70%" alt="image" src="https://github.com/user-attachments/assets/14669ac4-f652-4475-b881-79cc35389df3" />
   <p align="center">Download the latest version of the document <a href="https://github.com/JgBGDelta/curriculumvitae/releases/latest/download/cv.pdf"><strong>here</strong></a>.</p>
 </p>
 
